@@ -225,7 +225,6 @@ pub struct Cli {
 
 /// Parse arguments, run the scan + attacks, and render results. Returns the
 /// process exit code (0 iff a key was recovered, 2 on a fatal I/O error).
-#[must_use]
 pub fn run() -> ExitCode {
     let cli = Cli::parse();
     match run_inner(&cli) {

@@ -162,7 +162,7 @@ fn b_u15(k: &Ksa, q: u8, sigma: u8, ks: &[u8]) -> Votes {
 }
 
 /// A_s13: `f = Sinv[0] - sigma`, `g = S[1]=i, Cond(Sinv[0]), z1=i`.
-fn b_s13(k: &Ksa, q: u8, sigma: u8, ks: &[u8]) -> Votes {
+const fn b_s13(k: &Ksa, q: u8, sigma: u8, ks: &[u8]) -> Votes {
     if k.s[1] == q && cond(k.sinv[0], q) && ks[0] == q {
         Votes::One(k.sinv[0].wrapping_sub(sigma))
     } else {
@@ -287,7 +287,7 @@ fn b_s3(k: &Ksa, q: u8, sigma: u8, ks: &[u8]) -> Votes {
 }
 
 /// A_4_s13 (i=4 only): `f = Sinv[0] - sigma`, `g = S[1]=2, z2=0`.
-fn b_4_s13(k: &Ksa, q: u8, sigma: u8, ks: &[u8]) -> Votes {
+const fn b_4_s13(k: &Ksa, q: u8, sigma: u8, ks: &[u8]) -> Votes {
     if q == 4 && k.s[1] == 2 && ks[1] == 0 { Votes::One(k.sinv[0].wrapping_sub(sigma)) } else { Votes::None }
 }
 
@@ -325,7 +325,7 @@ fn b_svv10(k: &Ksa, q: u8, sigma: u8, ks: &[u8]) -> Votes {
 }
 
 /// A_neg_1 (vote against): `g = S[2]=0, S[1]=2, z1=2`; candidates `1-sigma`, `2-sigma`.
-fn b_neg_1(k: &Ksa, _q: u8, sigma: u8, ks: &[u8]) -> Votes {
+const fn b_neg_1(k: &Ksa, _q: u8, sigma: u8, ks: &[u8]) -> Votes {
     if k.s[2] == 0 && k.s[1] == 2 && ks[0] == 2 {
         Votes::Two(1u8.wrapping_sub(sigma), 2u8.wrapping_sub(sigma))
     } else {
@@ -334,12 +334,12 @@ fn b_neg_1(k: &Ksa, _q: u8, sigma: u8, ks: &[u8]) -> Votes {
 }
 
 /// A_neg_2 (vote against): `g = S[2]=0, S[1]!=2, z2=0`; candidate `2-sigma`.
-fn b_neg_2(k: &Ksa, _q: u8, sigma: u8, ks: &[u8]) -> Votes {
+const fn b_neg_2(k: &Ksa, _q: u8, sigma: u8, ks: &[u8]) -> Votes {
     if k.s[2] == 0 && k.s[1] != 2 && ks[1] == 0 { Votes::One(2u8.wrapping_sub(sigma)) } else { Votes::None }
 }
 
 /// A_neg_3 (vote against): `g = S[1]=1, z1=S[2]`; candidates `1-sigma`, `2-sigma`.
-fn b_neg_3(k: &Ksa, _q: u8, sigma: u8, ks: &[u8]) -> Votes {
+const fn b_neg_3(k: &Ksa, _q: u8, sigma: u8, ks: &[u8]) -> Votes {
     if k.s[1] == 1 && ks[0] == k.s[2] {
         Votes::Two(1u8.wrapping_sub(sigma), 2u8.wrapping_sub(sigma))
     } else {
@@ -348,7 +348,7 @@ fn b_neg_3(k: &Ksa, _q: u8, sigma: u8, ks: &[u8]) -> Votes {
 }
 
 /// A_neg_4 (vote against): `g = S[1]=0, S[0]=1, z1=1`; candidates `0-sigma`, `1-sigma`.
-fn b_neg_4(k: &Ksa, _q: u8, sigma: u8, ks: &[u8]) -> Votes {
+const fn b_neg_4(k: &Ksa, _q: u8, sigma: u8, ks: &[u8]) -> Votes {
     if k.s[1] == 0 && k.s[0] == 1 && ks[0] == 1 {
         Votes::Two(0u8.wrapping_sub(sigma), 1u8.wrapping_sub(sigma))
     } else {

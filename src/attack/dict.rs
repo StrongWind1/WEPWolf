@@ -121,7 +121,7 @@ fn decode_hex(s: &[u8]) -> Option<Vec<u8>> {
         return None;
     }
     let mut out = Vec::with_capacity(filtered.len() / 2);
-    for pair in filtered.chunks_exact(2) {
+    for pair in filtered.as_chunks::<2>().0 {
         let hi = hex_val(*pair.first()?)?;
         let lo = hex_val(*pair.get(1)?)?;
         out.push((hi << 4) | lo);

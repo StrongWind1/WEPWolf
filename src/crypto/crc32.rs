@@ -67,7 +67,7 @@ mod tests {
                 })
                 .collect();
             let icv = crc32(&body).to_le_bytes();
-            let mut whole = body.clone();
+            let mut whole = body;
             whole.extend_from_slice(&icv);
             assert_eq!(crc32(&whole), RESIDUE, "len {len}: correct ICV must fold to the residue");
             for bit in 0..32 {

@@ -6,7 +6,7 @@
 name = "wepwolf-docs"
 version = "0.0.0"
 description = "Documentation build environment for WEPWolf (the tool is Rust; see Cargo.toml)."
-requires-python = ">=3.11,<3.15"
+requires-python = ">=3.11,<3.16"
 
 [dependency-groups]
 docs = ["mkdocs-material>=9.0"]

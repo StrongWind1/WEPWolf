@@ -8,7 +8,7 @@ WEPWolf is a single self-contained binary with no runtime dependencies. There ar
 cargo install wepwolf
 ```
 
-This builds the latest published release with your local Rust toolchain and puts `wepwolf` in `~/.cargo/bin`. It needs Rust **1.95** or newer (the crate's minimum supported version); install Rust from [rustup.rs](https://rustup.rs/) if you do not have it.
+This builds the latest published release with your local Rust toolchain and puts `wepwolf` in `~/.cargo/bin`. It needs Rust **1.100** or newer (the crate's minimum supported version); install Rust from [rustup.rs](https://rustup.rs/) if you do not have it.
 
 ## Prebuilt binaries
 

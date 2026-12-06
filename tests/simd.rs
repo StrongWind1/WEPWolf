@@ -24,7 +24,7 @@ const TIERS: [SimdTier; 5] =
 #[test]
 fn detect_reports_a_labeled_tier() {
     // FR-SIMD-1: runtime feature detection yields a usable, labeled tier.
-    assert!(!simd::detect().label().is_empty());
+    assert!(!simd::detect().label().is_empty(), "{:?}", simd::detect().label());
 }
 
 #[test]

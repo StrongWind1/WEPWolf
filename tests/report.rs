@@ -118,7 +118,7 @@ fn plain_surface_is_tagged_records() {
 fn plain_quiet_is_keys_only() {
     // FR-OUT-1: --quiet drops the summary and stat lines from --plain too.
     let out = render_string(&result_with(b"netname"), &[crack(b"mykey", b"netname")], Format::Plain, true);
-    assert!(!out.is_empty());
+    assert!(!out.is_empty(), "{out:?}");
     assert!(out.lines().all(|l| l.starts_with("key\t")), "only key records under quiet");
 }
 

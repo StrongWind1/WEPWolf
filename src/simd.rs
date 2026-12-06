@@ -218,7 +218,7 @@ mod tests {
     #[test]
     fn detect_returns_a_labeled_tier() {
         let tier = detect();
-        assert!(!tier.label().is_empty());
+        assert!(!tier.label().is_empty(), "{:?}", tier.label());
     }
 
     // Every dispatch tier must agree byte-for-byte with the scalar reference

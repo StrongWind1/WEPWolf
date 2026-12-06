@@ -45,8 +45,7 @@ fn matches_aircrack_ng_on_known_capture() {
     let ac_key = ac_stdout
         .split_once("KEY FOUND! [ ")
         .and_then(|(_, rest)| rest.split_once(" ]"))
-        .map(|(key, _)| key.trim().to_lowercase())
-        .unwrap_or_default();
+        .map_or_default(|(key, _)| key.trim().to_lowercase());
     assert!(!ac_key.is_empty(), "aircrack-ng must recover a key: {ac_stdout}");
 
     assert_eq!(ww_key, ac_key, "wepwolf key must match aircrack-ng ground truth");

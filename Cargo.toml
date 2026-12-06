@@ -2,11 +2,10 @@
 name = "wepwolf"
 version = "1.3.0"
 edition = "2024"
-rust-version = "1.95"
+rust-version = "1.100"
 description = "Offline, passive WEP key recovery from 802.11 captures"
 license = "Apache-2.0"
 repository = "https://github.com/StrongWind1/WEPWolf"
-homepage = "https://github.com/StrongWind1/WEPWolf"
 documentation = "https://strongwind.dev/WEPWolf/"
 readme = "README.md"
 keywords = ["wifi", "security", "wireless", "wep", "pcap"]

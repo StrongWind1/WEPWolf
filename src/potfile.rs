@@ -76,9 +76,10 @@ fn unhex(s: &str) -> Option<Vec<u8>> {
         return None;
     }
     s.as_bytes()
-        .chunks_exact(2)
-        .map(|pair| {
-            let &[hi, lo] = pair else { return None };
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .map(|&[hi, lo]| {
             let hi = (hi as char).to_digit(16)?;
             let lo = (lo as char).to_digit(16)?;
             u8::try_from(hi * 16 + lo).ok()
